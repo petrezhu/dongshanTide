@@ -75,6 +75,18 @@ async def get_tide(
     if location not in LOCATIONS:
         raise HTTPException(status_code=400, detail="无效的景点代码")
     
+    # 日期范围校验：仅允许今天 ~ 未来30天
+    try:
+        query_date = datetime.strptime(date, "%Y%m%d").date()
+        today = datetime.now().date()
+        max_date = today + timedelta(days=30)
+        if query_date < today:
+            return {"error": "不支持查询历史日期", "windows": [], "weather": None, "hourly_forecast": []}
+        if query_date > max_date:
+            return {"error": f"最多查询未来30天（至{max_date.strftime('%m月%d日')}）", "windows": [], "weather": None, "hourly_forecast": []}
+    except ValueError:
+        return {"error": "日期格式错误", "windows": [], "weather": None, "hourly_forecast": []}
+    
     coords = LOCATIONS[location]
     
     try:

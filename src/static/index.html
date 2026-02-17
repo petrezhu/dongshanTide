@@ -266,26 +266,56 @@
         
         // 当前选择的日期
         let currentDate = new Date();
+        const MAX_FUTURE_DAYS = 30;
+        
+        function getToday() {
+            const d = new Date();
+            d.setHours(0, 0, 0, 0);
+            return d;
+        }
+        
+        function getMaxDate() {
+            const d = getToday();
+            d.setDate(d.getDate() + MAX_FUTURE_DAYS);
+            return d;
+        }
+        
+        function formatDateValue(d) {
+            const year = d.getFullYear();
+            const month = (d.getMonth() + 1).toString().padStart(2, '0');
+            const day = d.getDate().toString().padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+        
+        function clampDate() {
+            const today = getToday();
+            const max = getMaxDate();
+            if (currentDate < today) currentDate = new Date(today);
+            if (currentDate > max) currentDate = new Date(max);
+        }
         
         // 初始化日期显示
         function updateDateDisplay() {
-            const year = currentDate.getFullYear();
-            const month = (currentDate.getMonth() + 1).toString().padStart(2, '0');
-            const day = currentDate.getDate().toString().padStart(2, '0');
-            
-            document.getElementById('dateInput').value = `${year}-${month}-${day}`;
+            clampDate();
+            const input = document.getElementById('dateInput');
+            input.value = formatDateValue(currentDate);
+            input.min = formatDateValue(getToday());
+            input.max = formatDateValue(getMaxDate());
         }
         
         // 日期选择器变化事件
         function onDateChange() {
             const dateStr = document.getElementById('dateInput').value;
             currentDate = new Date(dateStr + 'T00:00:00');
+            clampDate();
+            updateDateDisplay();
             queryTide();
         }
         
         // 切换日期
         function changeDate(offset) {
             currentDate.setDate(currentDate.getDate() + offset);
+            clampDate();
             updateDateDisplay();
             queryTide();
         }
