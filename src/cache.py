@@ -93,3 +93,23 @@ class TideCache:
             if now - file_mtime > timedelta(days=self.expire_days):
                 cache_file.unlink()
                 print(f"已删除过期缓存: {cache_file.name}")
+
+
+class WeatherCache:
+    """逐小时天气预报内存缓存（1小时过期）"""
+    
+    def __init__(self, expire_minutes: int = 60):
+        self._cache: Dict[str, dict] = {}
+        self.expire_minutes = expire_minutes
+    
+    def get(self, key: str) -> Optional[list]:
+        entry = self._cache.get(key)
+        if entry is None:
+            return None
+        if datetime.now() - entry["ts"] > timedelta(minutes=self.expire_minutes):
+            del self._cache[key]
+            return None
+        return entry["data"]
+    
+    def set(self, key: str, data: list):
+        self._cache[key] = {"data": data, "ts": datetime.now()}

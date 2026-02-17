@@ -106,6 +106,61 @@ async def get_tide(
         }
 
 
+@app.get("/api/tide/text")
+async def get_tide_text(
+    date: str = Query(None, description="日期 yyyyMMdd"),
+    location: str = Query("nanyu", description="景点代码")
+):
+    """
+    纯文本潮汐查询（供公众号调用）
+    不传 date 则默认今天
+    """
+    if not date:
+        date = datetime.now().strftime("%Y%m%d")
+    
+    LOCATIONS = {
+        'nanyu': {'lat': 23.5635, 'lon': 117.4890, 'name': '南屿（喵吉灯塔）'},
+        'yugusha': {'lat': 23.5780, 'lon': 117.5050, 'name': '鱼骨沙洲'},
+        'hukong': {'lat': 23.5690, 'lon': 117.4830, 'name': '虎崆滴玉'},
+        'huyu': {'lat': 23.5720, 'lon': 117.4860, 'name': '虎屿/象屿'}
+    }
+    
+    loc = LOCATIONS.get(location, LOCATIONS['nanyu'])
+    
+    try:
+        tide_data = await tide_service.get_tide_data(date)
+        windows = tide_service.calculate_playable_windows(tide_data, date)
+        weather = await tide_service.get_weather(loc['lat'], loc['lon'])
+        
+        # 格式化日期
+        d = datetime.strptime(date, "%Y%m%d")
+        date_str = f"{d.month}月{d.day}日"
+        
+        lines = [f"🌊 东山潮汐 · {date_str}"]
+        lines.append(f"📍 {loc['name']}")
+        lines.append("")
+        
+        if windows:
+            for i, w in enumerate(windows):
+                lines.append(f"⏰ 适合游玩：{w['start_time']} ~ {w['end_time']}")
+                lines.append(f"🌊 低潮时间：{w['low_tide_time']}")
+                if i < len(windows) - 1:
+                    lines.append("")
+        else:
+            lines.append("😔 当天没有合适的游玩时间")
+        
+        if weather:
+            lines.append("")
+            lines.append(f"🌤️ 天气：{weather['text']} {weather['temp']}°C")
+        
+        lines.append("")
+        lines.append("🔗 详情：https://tide.petrezhu.cn")
+        
+        return {"text": "\n".join(lines)}
+    except Exception as e:
+        return {"text": f"😔 查询失败：{str(e)}\n\n🔗 试试网页版：https://tide.petrezhu.cn"}
+
+
 if __name__ == "__main__":
     print(f"🌊 东山潮汐助手 API 启动中...")
     print(f"📍 监听地址: http://{API_HOST}:{API_PORT}")
