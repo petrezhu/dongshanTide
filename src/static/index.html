@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>东山潮汐助手 🌊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .selector-group {
+            margin-bottom: 20px;
+        }
+        
+        .selector-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .date-selector {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .date-btn {
+            padding: 10px 16px;
+            font-size: 14px;
+            color: #667eea;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .date-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .date-display {
+            flex: 1;
+            padding: 12px 16px;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            background: #fff9e6;
+            border: 2px solid #ffd700;
+            border-radius: 8px;
+            color: #333;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .query-btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 10px;
+        }
+        
+        .query-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .results {
+            margin-top: 20px;
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 4px solid #667eea;
+        }
+        
+        .result-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 12px;
+        }
+        
+        .result-time {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        
+        .result-weather {
+            font-size: 14px;
+            color: #666;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+            border: 2px solid #ffc107;
+        }
+        
+        .warning .result-title {
+            color: #856404;
+        }
+        
+        .danger {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+            border: 2px solid #dc3545;
+        }
+        
+        .danger .result-title {
+            color: #721c24;
+        }
+        
+        .warning-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #dc3545;
+            margin-top: 8px;
+        }
+        
+        .no-result {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px 20px;
+            color: #667eea;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            font-size: 12px;
+            margin-top: 30px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>东山潮汐助手 🌊</h1>
+            <p>查询最佳登岛时间</p>
+        </div>
+        
+        <div class="card">
+            <div class="selector-group">
+                <label class="selector-label">选择日期</label>
+                <div class="date-selector">
+                    <button class="date-btn" onclick="changeDate(-1)">上一天</button>
+                    <div class="date-display" id="dateDisplay"></div>
+                    <button class="date-btn" onclick="changeDate(1)">下一天</button>
+                </div>
+            </div>
+            
+            <div class="selector-group">
+                <label class="selector-label">选择景点</label>
+                <select id="location">
+                    <option value="nanyu" selected>南屿（喵吉灯塔）</option>
+                    <option value="yugusha">鱼骨沙洲</option>
+                    <option value="hukong">虎崆滴玉</option>
+                    <option value="huyu">虎屿/象屿</option>
+                </select>
+            </div>
+            
+            <button class="query-btn" onclick="queryTide()">查询潮汐</button>
+        </div>
+        
+        <div id="results" class="results"></div>
+        
+        <div class="footer">
+            数据来源：和风天气 | 仅供参考
+        </div>
+    </div>
+    
+    <script>
+        // 景点坐标配置
+        const LOCATIONS = {
+            nanyu: { name: '南屿（喵吉灯塔）', lat: 23.5635, lon: 117.4890 },
+            yugusha: { name: '鱼骨沙洲', lat: 23.5780, lon: 117.5050 },
+            hukong: { name: '虎崆滴玉', lat: 23.5690, lon: 117.4830 },
+            huyu: { name: '虎屿/象屿', lat: 23.5720, lon: 117.4860 }
+        };
+        
+        // 当前选择的日期
+        let currentDate = new Date();
+        
+        // 初始化日期显示
+        function updateDateDisplay() {
+            const year = currentDate.getFullYear();
+            const month = (currentDate.getMonth() + 1).toString().padStart(2, '0');
+            const day = currentDate.getDate().toString().padStart(2, '0');
+            const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+            const weekday = weekdays[currentDate.getDay()];
+            
+            document.getElementById('dateDisplay').textContent = 
+                `${year}-${month}-${day} 周${weekday}`;
+        }
+        
+        // 切换日期
+        function changeDate(offset) {
+            currentDate.setDate(currentDate.getDate() + offset);
+            updateDateDisplay();
+            queryTide();
+        }
+        
+        // 查询潮汐
+        async function queryTide() {
+            const location = document.getElementById('location').value;
+            const resultsDiv = document.getElementById('results');
+            
+            // 显示加载状态
+            resultsDiv.innerHTML = '<div class="card loading">🌊 查询中...</div>';
+            
+            // 格式化日期
+            const year = currentDate.getFullYear();
+            const month = (currentDate.getMonth() + 1).toString().padStart(2, '0');
+            const day = currentDate.getDate().toString().padStart(2, '0');
+            const dateStr = `${year}${month}${day}`;
+            
+            try {
+                // 调用后端 API
+                const response = await fetch(`/api/tide?date=${dateStr}&location=${location}`);
+                const data = await response.json();
+                
+                if (data.error) {
+                    resultsDiv.innerHTML = `<div class="card no-result">😔 ${data.error}</div>`;
+                    return;
+                }
+                
+                // 渲染结果
+                renderResults(data);
+            } catch (error) {
+                console.error('查询失败:', error);
+                resultsDiv.innerHTML = '<div class="card no-result">😔 查询失败，请稍后重试</div>';
+            }
+        }
+        
+        // 渲染结果
+        function renderResults(data) {
+            const resultsDiv = document.getElementById('results');
+            
+            if (!data.windows || data.windows.length === 0) {
+                resultsDiv.innerHTML = '<div class="card no-result">😔 当天没有合适的游玩时间窗口</div>';
+                return;
+            }
+            
+            let html = '';
+            
+            // 判断是否有危险天气
+            const isDangerous = data.weather && 
+                (data.weather.text.includes('台风') || 
+                 data.weather.text.includes('暴雨') || 
+                 data.weather.text.includes('大雨'));
+            
+            data.windows.forEach((window, index) => {
+                const cardClass = isDangerous ? 'result-card danger' : 'result-card';
+                
+                html += `
+                    <div class="${cardClass}">
+                        <div class="result-title">时间窗口 ${index + 1}</div>
+                        <div class="result-time">
+                            🌊 低潮时间：${window.low_tide_time}<br>
+                            ⏰ 可游玩时段：${window.start_time} ~ ${window.end_time}
+                        </div>
+                        ${data.weather ? `
+                            <div class="result-weather">
+                                🌤️ 当前天气：${data.weather.text} ${data.weather.temp}°C
+                            </div>
+                        ` : ''}
+                        ${isDangerous ? `
+                            <div class="warning-text">⚠️ 天气异常，不建议前往</div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            
+            resultsDiv.innerHTML = html;
+        }
+        
+        // 页面加载时初始化
+        window.onload = function() {
+            updateDateDisplay();
+            queryTide();
+            
+            // 监听景点选择变化
+            document.getElementById('location').addEventListener('change', queryTide);
+        };
+    </script>
+</body>
+</html>
