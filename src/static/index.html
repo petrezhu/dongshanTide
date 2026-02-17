@@ -339,12 +339,12 @@
                  data.weather.text.includes('暴雨') || 
                  data.weather.text.includes('大雨'));
             
-            data.windows.forEach((window, index) => {
+            data.windows.forEach((window) => {
                 const cardClass = isDangerous ? 'result-card danger' : 'result-card';
                 
                 html += `
                     <div class="${cardClass}">
-                        <div class="result-title">适合游玩时间 ${index + 1}</div>
+                        <div class="result-title">适合游玩时间</div>
                         <div class="result-time">
                             ⏰ 适合游玩：${window.start_time} ~ ${window.end_time}<br>
                             🌊 低潮时间：${window.low_tide_time}
