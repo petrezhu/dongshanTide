@@ -26,14 +26,14 @@ class TideService:
             return self.location_id
             
         # GeoAPI 也使用专属 host
-        url = f"{self.api_host}/v2/poi/lookup"
+        url = f"https://{self.api_host}/geo/v2/poi/lookup"
         headers = {
             "X-QW-Api-Key": self.api_key
         }
         
         params = {
-            "location": "东山",
-            "type": "TIDES"
+            "location": "117.49,23.56",
+            "type": "TSTA"
         }
         
         async with httpx.AsyncClient(timeout=10.0) as client:
@@ -69,7 +69,7 @@ class TideService:
         
         # 缓存未命中，调用 API
         print(f"🌐 调用 API 获取数据: {date}")
-        url = f"{self.api_host}/v7/ocean/tide"
+        url = f"https://{self.api_host}/v7/ocean/tide"
         headers = {
             "X-QW-Api-Key": self.api_key
         }
@@ -105,7 +105,7 @@ class TideService:
         Returns:
             天气数据字典
         """
-        url = f"{self.api_host}/v7/weather/now"
+        url = f"https://{self.api_host}/v7/weather/now"
         headers = {
             "X-QW-Api-Key": self.api_key
         }
@@ -139,7 +139,7 @@ class TideService:
         Returns:
             未来 2 小时预报列表
         """
-        url = f"{self.api_host}/v7/weather/24h"
+        url = f"https://{self.api_host}/v7/weather/24h"
         headers = {
             "X-QW-Api-Key": self.api_key
         }
