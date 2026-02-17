@@ -2,13 +2,13 @@
 
 ## 测试环境
 
-- 本地开发：http://localhost:8082
+- 本地开发：http://localhost:8081
 - 生产环境：http://sea.petrezhu.cn
 
 ## 1. 健康检查
 
 ```bash
-curl http://localhost:8082/api/health
+curl http://localhost:8081/api/health
 ```
 
 **预期响应**：
@@ -27,7 +27,7 @@ curl http://localhost:8082/api/health
 TODAY=$(date +%Y%m%d)
 
 # 查询南屿的潮汐
-curl "http://localhost:8082/api/tide?date=${TODAY}&location=nanyu"
+curl "http://localhost:8081/api/tide?date=${TODAY}&location=nanyu"
 ```
 
 **预期响应**：
@@ -53,13 +53,13 @@ curl "http://localhost:8082/api/tide?date=${TODAY}&location=nanyu"
 
 ```bash
 # 鱼骨沙洲
-curl "http://localhost:8082/api/tide?date=20260218&location=yugusha"
+curl "http://localhost:8081/api/tide?date=20260218&location=yugusha"
 
 # 虎崆滴玉
-curl "http://localhost:8082/api/tide?date=20260218&location=hukong"
+curl "http://localhost:8081/api/tide?date=20260218&location=hukong"
 
 # 虎屿/象屿
-curl "http://localhost:8082/api/tide?date=20260218&location=huyu"
+curl "http://localhost:8081/api/tide?date=20260218&location=huyu"
 ```
 
 ## 4. 查询未来日期
@@ -67,18 +67,18 @@ curl "http://localhost:8082/api/tide?date=20260218&location=huyu"
 ```bash
 # 明天
 TOMORROW=$(date -d "+1 day" +%Y%m%d)
-curl "http://localhost:8082/api/tide?date=${TOMORROW}&location=nanyu"
+curl "http://localhost:8081/api/tide?date=${TOMORROW}&location=nanyu"
 
 # 后天
 DAY_AFTER=$(date -d "+2 days" +%Y%m%d)
-curl "http://localhost:8082/api/tide?date=${DAY_AFTER}&location=nanyu"
+curl "http://localhost:8081/api/tide?date=${DAY_AFTER}&location=nanyu"
 ```
 
 ## 5. 错误测试
 
 ### 无效的日期格式
 ```bash
-curl "http://localhost:8082/api/tide?date=2026-02-18&location=nanyu"
+curl "http://localhost:8081/api/tide?date=2026-02-18&location=nanyu"
 ```
 
 **预期响应**：
@@ -96,7 +96,7 @@ curl "http://localhost:8082/api/tide?date=2026-02-18&location=nanyu"
 
 ### 无效的景点代码
 ```bash
-curl "http://localhost:8082/api/tide?date=20260218&location=invalid"
+curl "http://localhost:8081/api/tide?date=20260218&location=invalid"
 ```
 
 **预期响应**：
@@ -110,18 +110,18 @@ curl "http://localhost:8082/api/tide?date=20260218&location=invalid"
 
 直接在浏览器访问：
 
-- 首页：http://localhost:8082/
-- API 文档：http://localhost:8082/docs
-- 健康检查：http://localhost:8082/api/health
+- 首页：http://localhost:8081/
+- API 文档：http://localhost:8081/docs
+- 健康检查：http://localhost:8081/api/health
 
 ## 7. 性能测试
 
 ```bash
 # 使用 ab (Apache Bench) 进行压力测试
-ab -n 100 -c 10 "http://localhost:8082/api/health"
+ab -n 100 -c 10 "http://localhost:8081/api/health"
 
 # 使用 wrk 进行压力测试
-wrk -t4 -c100 -d30s "http://localhost:8082/api/health"
+wrk -t4 -c100 -d30s "http://localhost:8081/api/health"
 ```
 
 ## 8. 日志查看

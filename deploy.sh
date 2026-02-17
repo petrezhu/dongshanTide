@@ -74,9 +74,9 @@ echo ""
 echo "=========================================="
 echo "🧪 健康检查"
 echo "=========================================="
-if curl -s http://localhost:8082/api/health > /dev/null; then
+if curl -s http://localhost:8081/api/health > /dev/null; then
     echo "✅ 服务运行正常"
-    curl -s http://localhost:8082/api/health | python3 -m json.tool
+    curl -s http://localhost:8081/api/health | python3 -m json.tool
 else
     echo "❌ 服务健康检查失败"
     echo "💡 查看日志: sudo journalctl -u $SERVICE_NAME -n 50"
@@ -87,8 +87,8 @@ echo ""
 echo "=========================================="
 echo "✅ 部署完成！"
 echo "=========================================="
-echo "📍 本地访问: http://localhost:8082"
-echo "📖 API 文档: http://localhost:8082/docs"
+echo "📍 本地访问: http://localhost:8081"
+echo "📖 API 文档: http://localhost:8081/docs"
 echo ""
 echo "💡 下一步："
 echo "   1. 配置 Nginx 反向代理（可选）"

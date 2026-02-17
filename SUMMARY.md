@@ -108,16 +108,16 @@ bash deploy.sh
 
 ### 访问地址
 
-- H5 页面: http://localhost:8082/
-- API 文档: http://localhost:8082/docs
-- 健康检查: http://localhost:8082/api/health
+- H5 页面: http://localhost:8081/
+- API 文档: http://localhost:8081/docs
+- 健康检查: http://localhost:8081/api/health
 
 ## 配置说明
 
 ### 当前配置
 
 - **USE_MOCK_DATA**: `True` (使用模拟数据)
-- **API_PORT**: `8082`
+- **API_PORT**: `8081`
 - **QWEATHER_KEY**: 已配置（需验证）
 - **TIDE_LOCATION_ID**: 空（需配置）
 
@@ -169,11 +169,11 @@ python3 test_service.py
 
 ```bash
 # 健康检查
-curl http://localhost:8082/api/health
+curl http://localhost:8081/api/health
 # 返回: {"status": "ok", "mode": "mock"}
 
 # 查询潮汐
-curl "http://localhost:8082/api/tide?date=20260218&location=nanyu"
+curl "http://localhost:8081/api/tide?date=20260218&location=nanyu"
 # 返回: 正常的潮汐窗口数据
 ```
 

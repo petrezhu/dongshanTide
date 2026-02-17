@@ -4,7 +4,7 @@
 
 # API 服务配置
 API_HOST = "0.0.0.0"
-API_PORT = 8082
+API_PORT = 8081
 
 # 和风天气配置
 QWEATHER_KEY = "dbd6b3e4b93b41388e0cd02e8298ec3f"

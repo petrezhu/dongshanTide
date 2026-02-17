@@ -71,7 +71,7 @@ QWEATHER_KEY = "your_api_key_here"
 TIDE_LOCATION_ID = "P66134"  # 替换为实际的潮汐站 ID
 
 # API 服务端口（可选）
-API_PORT = 8082
+API_PORT = 8081
 ```
 
 ## 安装部署
@@ -100,9 +100,9 @@ python3 main.py
 
 ### 3. 访问服务
 
-- H5 页面：http://localhost:8082/
-- API 文档：http://localhost:8082/docs
-- 健康检查：http://localhost:8082/api/health
+- H5 页面：http://localhost:8081/
+- API 文档：http://localhost:8081/docs
+- 健康检查：http://localhost:8081/api/health
 
 ## API 接口
 
@@ -120,7 +120,7 @@ python3 main.py
 
 **示例**：
 ```bash
-curl "http://localhost:8082/api/tide?date=20260218&location=nanyu"
+curl "http://localhost:8081/api/tide?date=20260218&location=nanyu"
 ```
 
 **响应**：
@@ -157,7 +157,7 @@ server {
     server_name sea.petrezhu.cn tide.petrezhu.cn chaoxi.petrezhu.cn;
     
     location / {
-        proxy_pass http://127.0.0.1:8082;
+        proxy_pass http://127.0.0.1:8081;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
     }
