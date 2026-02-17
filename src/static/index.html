@@ -322,7 +322,10 @@
             
             // 越界一步：允许查询，后端会返回彩蛋提示
             if (currentDate < today || currentDate > max) {
-                // 临时用越界日期查询一次
+                // 临时显示越界日期
+                const input = document.getElementById('dateInput');
+                input.value = formatDateValue(currentDate);
+                
                 const year = currentDate.getFullYear();
                 const month = (currentDate.getMonth() + 1).toString().padStart(2, '0');
                 const day = currentDate.getDate().toString().padStart(2, '0');
@@ -339,9 +342,11 @@
                     })
                     .catch(() => {});
                 
-                // 弹回边界
-                currentDate = new Date(prevDate);
-                updateDateDisplay();
+                // 1秒后弹回边界
+                setTimeout(() => {
+                    currentDate = new Date(prevDate);
+                    updateDateDisplay();
+                }, 1000);
                 return;
             }
             
