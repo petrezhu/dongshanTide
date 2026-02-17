@@ -84,20 +84,25 @@ async def get_tide(
         # 计算可游玩时间窗口
         windows = tide_service.calculate_playable_windows(tide_data, date)
         
-        # 获取天气数据
+        # 获取当前天气数据
         weather = await tide_service.get_weather(coords['lat'], coords['lon'])
+        
+        # 获取未来 2 小时预报
+        hourly_forecast = await tide_service.get_hourly_forecast(coords['lat'], coords['lon'])
         
         return {
             "date": date,
             "location": location,
             "windows": windows,
-            "weather": weather
+            "weather": weather,
+            "hourly_forecast": hourly_forecast
         }
     except Exception as e:
         return {
             "error": str(e),
             "windows": [],
-            "weather": None
+            "weather": None,
+            "hourly_forecast": None
         }
 
 

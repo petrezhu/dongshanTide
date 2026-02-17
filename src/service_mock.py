@@ -73,6 +73,31 @@ class TideServiceMock:
             "temp": "18"
         }
     
+    async def get_hourly_forecast(self, lat: float, lon: float) -> Optional[List[Dict]]:
+        """
+        返回模拟的未来 2 小时天气预报
+        
+        Args:
+            lat: 纬度
+            lon: 经度
+            
+        Returns:
+            模拟的未来 2 小时预报列表
+        """
+        now = datetime.now()
+        return [
+            {
+                "fxTime": (now + timedelta(hours=1)).strftime("%Y-%m-%dT%H:00+08:00"),
+                "text": "多云",
+                "temp": "19"
+            },
+            {
+                "fxTime": (now + timedelta(hours=2)).strftime("%Y-%m-%dT%H:00+08:00"),
+                "text": "晴",
+                "temp": "20"
+            }
+        ]
+    
     def calculate_playable_windows(self, tide_data: Dict, date_str: str) -> List[Dict]:
         """
         计算可游玩时间窗口

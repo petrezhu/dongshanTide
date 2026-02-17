@@ -4,29 +4,40 @@
 import httpx
 from datetime import datetime, timedelta
 from typing import List, Dict, Optional
-from config import DAYLIGHT_HOURS, PLAYABLE_WINDOW_HOURS
+from config import DAYLIGHT_HOURS, PLAYABLE_WINDOW_HOURS, QWEATHER_API_HOST
+from cache import TideCache
 
 
 class TideService:
-    def __init__(self, api_key: str, location_id: str = ""):
+    def __init__(self, api_key: str, location_id: str = "", api_host: str = ""):
         self.api_key = api_key
         self.location_id = location_id
-        self.base_url = "https://devapi.qweather.com"
+        # 使用专属 API Host，如果未配置则抛出错误
+        self.api_host = api_host or QWEATHER_API_HOST
+        if not self.api_host:
+            raise ValueError("QWEATHER_API_HOST 未配置，请在 config.py 中设置")
+        
+        # 初始化缓存
+        self.cache = TideCache()
         
     async def get_location_id(self) -> str:
         """通过 GeoAPI 查询东山的潮汐站 LocationID"""
         if self.location_id:
             return self.location_id
             
-        url = f"https://geoapi.qweather.com/v2/poi/lookup"
+        # GeoAPI 也使用专属 host
+        url = f"{self.api_host}/v2/poi/lookup"
+        headers = {
+            "X-QW-Api-Key": self.api_key
+        }
+        
         params = {
             "location": "东山",
-            "type": "TIDES",
-            "key": self.api_key
+            "type": "TIDES"
         }
         
         async with httpx.AsyncClient(timeout=10.0) as client:
-            response = await client.get(url, params=params)
+            response = await client.get(url, params=params, headers=headers)
             data = response.json()
             
             if data.get("code") == "200" and data.get("poi"):
@@ -38,7 +49,7 @@ class TideService:
     
     async def get_tide_data(self, date: str) -> Dict:
         """
-        获取潮汐数据
+        获取潮汐数据（带缓存）
         
         Args:
             date: 日期字符串 yyyyMMdd
@@ -50,21 +61,34 @@ class TideService:
         if not self.location_id:
             await self.get_location_id()
         
-        url = f"{self.base_url}/v7/ocean/tide"
+        # 先查缓存
+        cached_data = self.cache.get(self.location_id, date)
+        if cached_data:
+            print(f"✅ 使用缓存数据: {date}")
+            return cached_data
+        
+        # 缓存未命中，调用 API
+        print(f"🌐 调用 API 获取数据: {date}")
+        url = f"{self.api_host}/v7/ocean/tide"
+        headers = {
+            "X-QW-Api-Key": self.api_key
+        }
         params = {
             "location": self.location_id,
-            "date": date,
-            "key": self.api_key
+            "date": date
         }
         
         try:
             async with httpx.AsyncClient(timeout=10.0) as client:
-                response = await client.get(url, params=params)
+                response = await client.get(url, params=params, headers=headers)
                 data = response.json()
                 
                 if data.get("code") != "200":
                     error_msg = data.get("error", {}).get("detail", data.get("code"))
                     raise Exception(f"潮汐数据获取失败: {error_msg}")
+                
+                # 写入缓存
+                self.cache.set(self.location_id, date, data)
                 
                 return data
         except httpx.HTTPError as e:
@@ -81,15 +105,17 @@ class TideService:
         Returns:
             天气数据字典
         """
-        url = f"{self.base_url}/v7/weather/now"
+        url = f"{self.api_host}/v7/weather/now"
+        headers = {
+            "X-QW-Api-Key": self.api_key
+        }
         params = {
-            "location": f"{lon},{lat}",
-            "key": self.api_key
+            "location": f"{lon},{lat}"
         }
         
         try:
             async with httpx.AsyncClient(timeout=10.0) as client:
-                response = await client.get(url, params=params)
+                response = await client.get(url, params=params, headers=headers)
                 data = response.json()
                 
                 if data.get("code") == "200" and data.get("now"):
@@ -97,6 +123,38 @@ class TideService:
                         "text": data["now"]["text"],
                         "temp": data["now"]["temp"]
                     }
+        except:
+            pass
+        
+        return None
+    
+    async def get_hourly_forecast(self, lat: float, lon: float) -> Optional[List[Dict]]:
+        """
+        获取未来 2 小时天气预报
+        
+        Args:
+            lat: 纬度
+            lon: 经度
+            
+        Returns:
+            未来 2 小时预报列表
+        """
+        url = f"{self.api_host}/v7/weather/24h"
+        headers = {
+            "X-QW-Api-Key": self.api_key
+        }
+        params = {
+            "location": f"{lon},{lat}"
+        }
+        
+        try:
+            async with httpx.AsyncClient(timeout=10.0) as client:
+                response = await client.get(url, params=params, headers=headers)
+                data = response.json()
+                
+                if data.get("code") == "200" and data.get("hourly"):
+                    # 取前 2 小时
+                    return data["hourly"][:2]
         except:
             pass
         

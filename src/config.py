@@ -8,6 +8,7 @@ API_PORT = 8081
 
 # 和风天气配置
 QWEATHER_KEY = "dbd6b3e4b93b41388e0cd02e8298ec3f"
+QWEATHER_API_HOST = ""  # 和风天气专属 API Host，留空等待配置
 
 # 潮汐站 LocationID（需要先通过 GeoAPI 查询获取）
 # 东山附近的潮汐站 ID，如果不知道可以先设为空，程序会尝试查询
