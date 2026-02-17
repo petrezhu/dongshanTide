@@ -81,9 +81,9 @@ async def get_tide(
         today = datetime.now().date()
         max_date = today + timedelta(days=30)
         if query_date < today:
-            return {"error": "不支持查询历史日期", "windows": [], "weather": None, "hourly_forecast": []}
+            return {"error": "🐚 海浪已经把昨天的痕迹冲走啦～只能查今天和未来的潮汐哦", "windows": [], "weather": None, "hourly_forecast": []}
         if query_date > max_date:
-            return {"error": f"最多查询未来30天（至{max_date.strftime('%m月%d日')}）", "windows": [], "weather": None, "hourly_forecast": []}
+            return {"error": f"🔮 再远的未来连海螺都算不到～最多查到{max_date.strftime('%m月%d日')}哦", "windows": [], "weather": None, "hourly_forecast": []}
     except ValueError:
         return {"error": "日期格式错误", "windows": [], "weather": None, "hourly_forecast": []}
     

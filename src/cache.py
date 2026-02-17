@@ -98,7 +98,7 @@ class TideCache:
 class WeatherCache:
     """逐小时天气预报内存缓存（1小时过期）"""
     
-    def __init__(self, expire_minutes: int = 60):
+    def __init__(self, expire_minutes: int = 30):
         self._cache: Dict[str, dict] = {}
         self.expire_minutes = expire_minutes
     
