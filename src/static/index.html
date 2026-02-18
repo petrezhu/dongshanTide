@@ -13,7 +13,7 @@
         
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background: linear-gradient(160deg, #1a8fc4 0%, #2cb5c0 40%, #48d1cc 70%, #a8e6e0 100%);
+            background: linear-gradient(180deg, #0f2b46 0%, #1a4a6e 35%, #2878a8 65%, #4da8d4 100%);
             min-height: 100vh;
             padding: 20px;
             color: #333;
@@ -34,7 +34,7 @@
             font-size: 28px;
             font-weight: 600;
             margin-bottom: 8px;
-            text-shadow: 0 2px 8px rgba(0,80,120,0.25);
+            text-shadow: 0 2px 8px rgba(15,43,70,0.25);
         }
         
         .header p {
@@ -47,7 +47,7 @@
             border-radius: 16px;
             padding: 24px;
             margin-bottom: 20px;
-            box-shadow: 0 4px 20px rgba(0,80,120,0.12);
+            box-shadow: 0 4px 20px rgba(15,43,70,0.12);
         }
         
         .selector-group {
@@ -56,7 +56,7 @@
         
         .selector-label {
             font-size: 14px;
-            color: #5a8a9a;
+            color: #6889a0;
             margin-bottom: 8px;
             display: block;
         }
@@ -70,9 +70,9 @@
         .date-btn {
             padding: 10px 16px;
             font-size: 14px;
-            color: #1a8fc4;
+            color: #2878a8;
             background: white;
-            border: 2px solid #45c9c9;
+            border: 2px solid #5bb8e0;
             border-radius: 8px;
             cursor: pointer;
             transition: all 0.3s;
@@ -81,7 +81,7 @@
         
         .date-btn:active {
             transform: scale(0.95);
-            background: #f0fafb;
+            background: #eaf2f8;
         }
         
         .date-input {
@@ -90,16 +90,16 @@
             font-size: 16px;
             font-weight: 600;
             text-align: center;
-            background: #f0fafb;
-            border: 2px solid #45c9c9;
+            background: #eaf2f8;
+            border: 2px solid #5bb8e0;
             border-radius: 8px;
-            color: #1a6b8a;
+            color: #1a4a6e;
             cursor: pointer;
         }
         
         .date-input:focus {
             outline: none;
-            border-color: #1a8fc4;
+            border-color: #2878a8;
             box-shadow: 0 0 0 3px rgba(26,143,196,0.12);
         }
         
@@ -107,17 +107,17 @@
             width: 100%;
             padding: 12px 16px;
             font-size: 16px;
-            border: 2px solid #d8eef3;
+            border: 2px solid #d4e6f0;
             border-radius: 8px;
             background: white;
-            color: #1a6b8a;
+            color: #1a4a6e;
             cursor: pointer;
             transition: all 0.3s;
         }
         
         select:focus {
             outline: none;
-            border-color: #45c9c9;
+            border-color: #5bb8e0;
         }
         
         .query-btn {
@@ -126,13 +126,13 @@
             font-size: 18px;
             font-weight: 600;
             color: white;
-            background: linear-gradient(135deg, #1a8fc4 0%, #2cb5c0 50%, #45c9c9 100%);
+            background: linear-gradient(135deg, #1a4a6e 0%, #2878a8 50%, #3a9fd4 100%);
             border: none;
             border-radius: 12px;
             cursor: pointer;
             transition: transform 0.2s;
             margin-top: 10px;
-            box-shadow: 0 4px 12px rgba(44,181,192,0.3);
+            box-shadow: 0 4px 12px rgba(26,74,110,0.35);
         }
         
         .query-btn:active {
@@ -148,14 +148,14 @@
             border-radius: 12px;
             padding: 20px;
             margin-bottom: 12px;
-            box-shadow: 0 2px 12px rgba(0,80,120,0.1);
-            border-left: 4px solid #2cb5c0;
+            box-shadow: 0 2px 12px rgba(15,43,70,0.1);
+            border-left: 4px solid #3a9fd4;
         }
         
         .result-title {
             font-size: 18px;
             font-weight: 600;
-            color: #1a8fc4;
+            color: #2878a8;
             margin-bottom: 12px;
         }
         
@@ -168,10 +168,10 @@
         
         .result-weather {
             font-size: 14px;
-            color: #5a8a9a;
+            color: #6889a0;
             margin-top: 12px;
             padding-top: 12px;
-            border-top: 1px solid #e8f4f6;
+            border-top: 1px solid #e4eef4;
         }
         
         .warning {
@@ -204,13 +204,13 @@
         .no-result {
             text-align: center;
             padding: 40px 20px;
-            color: #8ab0bc;
+            color: #7a9ab5;
         }
         
         .loading {
             text-align: center;
             padding: 40px 20px;
-            color: #2cb5c0;
+            color: #3a9fd4;
         }
         
         .footer {
@@ -225,13 +225,13 @@
             border-radius: 12px;
             padding: 20px;
             margin-top: 20px;
-            box-shadow: 0 2px 12px rgba(0,80,120,0.1);
+            box-shadow: 0 2px 12px rgba(15,43,70,0.1);
         }
         
         .tide-chart-title {
             font-size: 18px;
             font-weight: 600;
-            color: #1a8fc4;
+            color: #2878a8;
             margin-bottom: 16px;
         }
         
@@ -501,7 +501,7 @@
             
             // 可游玩窗口色块
             if (data.windows && data.windows.length > 0) {
-                ctx.fillStyle = 'rgba(44,181,192,0.1)';
+                ctx.fillStyle = 'rgba(58,159,212,0.1)';
                 data.windows.forEach(window => {
                     const startHour = parseFloat(window.start_time.split(':')[0]) + parseFloat(window.start_time.split(':')[1]) / 60;
                     const endHour = parseFloat(window.end_time.split(':')[0]) + parseFloat(window.end_time.split(':')[1]) / 60;
@@ -512,7 +512,7 @@
             }
             
             // 网格线
-            ctx.strokeStyle = '#eef4f6';
+            ctx.strokeStyle = '#e8eff5';
             ctx.lineWidth = 1;
             for (let i = 0; i <= 4; i++) {
                 const y = padding.top + (chartHeight / 4) * i;
@@ -523,7 +523,7 @@
             }
             
             // 纵轴标签
-            ctx.fillStyle = '#8ab0bc';
+            ctx.fillStyle = '#7a9ab5';
             ctx.font = '12px sans-serif';
             ctx.textAlign = 'right';
             ctx.textBaseline = 'middle';
@@ -543,9 +543,9 @@
             
             // 曲线渐变
             const gradient = ctx.createLinearGradient(padding.left, 0, padding.left + chartWidth, 0);
-            gradient.addColorStop(0, '#1a8fc4');
-            gradient.addColorStop(0.5, '#2cb5c0');
-            gradient.addColorStop(1, '#45c9c9');
+            gradient.addColorStop(0, '#2878a8');
+            gradient.addColorStop(0.5, '#3a9fd4');
+            gradient.addColorStop(1, '#5bb8e0');
             
             ctx.strokeStyle = gradient;
             ctx.lineWidth = 3;
@@ -579,8 +579,8 @@
             ctx.lineTo(xScale(0), padding.top + chartHeight);
             ctx.closePath();
             const fillGradient = ctx.createLinearGradient(0, padding.top, 0, padding.top + chartHeight);
-            fillGradient.addColorStop(0, 'rgba(44,181,192,0.18)');
-            fillGradient.addColorStop(1, 'rgba(69,201,201,0.03)');
+            fillGradient.addColorStop(0, 'rgba(58,159,212,0.18)');
+            fillGradient.addColorStop(1, 'rgba(91,184,224,0.03)');
             ctx.fillStyle = fillGradient;
             ctx.fill();
             
@@ -593,7 +593,7 @@
                     const x = xScale(hour);
                     const y = yScale(h);
                     
-                    ctx.fillStyle = tide.type === 'H' ? '#1a8fc4' : '#45c9c9';
+                    ctx.fillStyle = tide.type === 'H' ? '#2878a8' : '#5bb8e0';
                     ctx.beginPath();
                     ctx.arc(x, y, 6, 0, Math.PI * 2);
                     ctx.fill();
