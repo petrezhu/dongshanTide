@@ -107,7 +107,9 @@ async def get_tide(
             "location": location,
             "windows": windows,
             "weather": weather,
-            "hourly_forecast": hourly_forecast
+            "hourly_forecast": hourly_forecast,
+            "tideHourly": tide_data.get("tideHourly", []),
+            "tideTable": tide_data.get("tideTable", [])
         }
     except Exception as e:
         return {

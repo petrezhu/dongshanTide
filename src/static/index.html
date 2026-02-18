@@ -216,6 +216,34 @@
             margin-top: 30px;
             opacity: 0.8;
         }
+        
+        /* 潮水曲线图样式 */
+        .tide-chart-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .tide-chart-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 16px;
+        }
+        
+        .tide-chart-container {
+            width: 100%;
+            height: 300px;
+            position: relative;
+        }
+        
+        #tideChart {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
     </style>
 </head>
 <body>
@@ -249,6 +277,15 @@
         </div>
         
         <div id="results" class="results"></div>
+        
+        <div id="tideChartWrapper" style="display: none;">
+            <div class="tide-chart-card">
+                <div class="tide-chart-title">📊 潮水曲线</div>
+                <div class="tide-chart-container">
+                    <canvas id="tideChart"></canvas>
+                </div>
+            </div>
+        </div>
         
         <div class="footer">
             数据来源：和风天气 | 仅供参考
@@ -392,6 +429,7 @@
             
             if (!data.windows || data.windows.length === 0) {
                 resultsDiv.innerHTML = '<div class="card no-result">😔 当天没有合适的游玩时间窗口</div>';
+                document.getElementById('tideChartWrapper').style.display = 'none';
                 return;
             }
             
@@ -430,6 +468,190 @@
             });
             
             resultsDiv.innerHTML = html;
+            
+            // 绘制潮水曲线
+            if (data.tideHourly && data.tideHourly.length > 0) {
+                drawTideChart(data);
+            } else {
+                document.getElementById('tideChartWrapper').style.display = 'none';
+            }
+        }
+        
+        // 绘制潮水曲线
+        function drawTideChart(data) {
+            const wrapper = document.getElementById('tideChartWrapper');
+            const canvas = document.getElementById('tideChart');
+            const ctx = canvas.getContext('2d');
+            
+            // 显示图表
+            wrapper.style.display = 'block';
+            
+            // 设置 Canvas 尺寸（高分辨率）
+            const container = canvas.parentElement;
+            const dpr = window.devicePixelRatio || 1;
+            const rect = container.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+            
+            const width = rect.width;
+            const height = rect.height;
+            const padding = { top: 30, right: 20, bottom: 40, left: 50 };
+            const chartWidth = width - padding.left - padding.right;
+            const chartHeight = height - padding.top - padding.bottom;
+            
+            // 解析数据
+            const hourlyData = data.tideHourly.map(item => ({
+                hour: parseInt(item.fxTime.split('T')[1].substring(0, 2)),
+                height: parseFloat(item.height)
+            }));
+            
+            // 计算纵轴范围
+            const heights = hourlyData.map(d => d.height);
+            const minHeight = Math.floor(Math.min(...heights) * 10) / 10;
+            const maxHeight = Math.ceil(Math.max(...heights) * 10) / 10;
+            const heightRange = maxHeight - minHeight;
+            
+            // 坐标转换函数
+            const xScale = (hour) => padding.left + (hour / 23) * chartWidth;
+            const yScale = (h) => padding.top + chartHeight - ((h - minHeight) / heightRange) * chartHeight;
+            
+            // 清空画布
+            ctx.clearRect(0, 0, width, height);
+            
+            // 绘制可游玩时间窗口（半透明背景）
+            if (data.windows && data.windows.length > 0) {
+                ctx.fillStyle = 'rgba(102, 126, 234, 0.1)';
+                data.windows.forEach(window => {
+                    const startHour = parseFloat(window.start_time.split(':')[0]) + parseFloat(window.start_time.split(':')[1]) / 60;
+                    const endHour = parseFloat(window.end_time.split(':')[0]) + parseFloat(window.end_time.split(':')[1]) / 60;
+                    const x1 = xScale(startHour);
+                    const x2 = xScale(endHour);
+                    ctx.fillRect(x1, padding.top, x2 - x1, chartHeight);
+                });
+            }
+            
+            // 绘制网格线
+            ctx.strokeStyle = '#f0f0f0';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 4; i++) {
+                const y = padding.top + (chartHeight / 4) * i;
+                ctx.beginPath();
+                ctx.moveTo(padding.left, y);
+                ctx.lineTo(padding.left + chartWidth, y);
+                ctx.stroke();
+            }
+            
+            // 绘制纵轴刻度和标签
+            ctx.fillStyle = '#666';
+            ctx.font = '12px sans-serif';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            for (let i = 0; i <= 4; i++) {
+                const h = minHeight + (heightRange / 4) * i;
+                const y = yScale(h);
+                ctx.fillText(h.toFixed(1) + 'm', padding.left - 10, y);
+            }
+            
+            // 绘制横轴刻度和标签
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            for (let hour = 0; hour <= 23; hour += 3) {
+                const x = xScale(hour);
+                ctx.fillText(hour + ':00', x, padding.top + chartHeight + 10);
+            }
+            
+            // 绘制曲线（使用贝塞尔曲线平滑）
+            const gradient = ctx.createLinearGradient(0, padding.top, 0, padding.top + chartHeight);
+            gradient.addColorStop(0, 'rgba(102, 126, 234, 0.8)');
+            gradient.addColorStop(1, 'rgba(118, 75, 162, 0.8)');
+            
+            ctx.strokeStyle = gradient;
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            
+            ctx.beginPath();
+            hourlyData.forEach((point, i) => {
+                const x = xScale(point.hour);
+                const y = yScale(point.height);
+                
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    // 使用二次贝塞尔曲线平滑
+                    const prevPoint = hourlyData[i - 1];
+                    const prevX = xScale(prevPoint.hour);
+                    const prevY = yScale(prevPoint.height);
+                    const cpX = (prevX + x) / 2;
+                    const cpY = (prevY + y) / 2;
+                    ctx.quadraticCurveTo(prevX, prevY, cpX, cpY);
+                }
+            });
+            // 最后一段
+            if (hourlyData.length > 1) {
+                const lastPoint = hourlyData[hourlyData.length - 1];
+                ctx.lineTo(xScale(lastPoint.hour), yScale(lastPoint.height));
+            }
+            ctx.stroke();
+            
+            // 绘制渐变填充
+            ctx.lineTo(xScale(23), padding.top + chartHeight);
+            ctx.lineTo(xScale(0), padding.top + chartHeight);
+            ctx.closePath();
+            const fillGradient = ctx.createLinearGradient(0, padding.top, 0, padding.top + chartHeight);
+            fillGradient.addColorStop(0, 'rgba(102, 126, 234, 0.2)');
+            fillGradient.addColorStop(1, 'rgba(118, 75, 162, 0.05)');
+            ctx.fillStyle = fillGradient;
+            ctx.fill();
+            
+            // 标注高低潮点
+            if (data.tideTable && data.tideTable.length > 0) {
+                data.tideTable.forEach(tide => {
+                    const time = tide.fxTime.split('T')[1].substring(0, 5);
+                    const hour = parseFloat(time.split(':')[0]) + parseFloat(time.split(':')[1]) / 60;
+                    const height = parseFloat(tide.height);
+                    const x = xScale(hour);
+                    const y = yScale(height);
+                    
+                    // 绘制标记点
+                    ctx.fillStyle = tide.type === 'H' ? '#ff6b6b' : '#4ecdc4';
+                    ctx.beginPath();
+                    ctx.arc(x, y, 5, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // 绘制标签
+                    ctx.fillStyle = '#333';
+                    ctx.font = 'bold 11px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = tide.type === 'H' ? 'bottom' : 'top';
+                    const label = `${tide.type === 'H' ? '高' : '低'}潮 ${time}`;
+                    ctx.fillText(label, x, tide.type === 'H' ? y - 10 : y + 10);
+                });
+            }
+            
+            // 绘制当前时间线（如果是今天）
+            const queryDate = new Date(currentDate);
+            const today = new Date();
+            if (queryDate.toDateString() === today.toDateString()) {
+                const currentHour = today.getHours() + today.getMinutes() / 60;
+                const x = xScale(currentHour);
+                
+                ctx.strokeStyle = '#ff6b6b';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                ctx.moveTo(x, padding.top);
+                ctx.lineTo(x, padding.top + chartHeight);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                ctx.fillStyle = '#ff6b6b';
+                ctx.font = 'bold 11px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'bottom';
+                ctx.fillText('现在', x, padding.top - 5);
+            }
         }
         
         // 页面加载时初始化
