@@ -13,7 +13,7 @@
         
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background: linear-gradient(135deg, #0c3547 0%, #1a6b8a 50%, #2aa5a5 100%);
+            background: #1b2838;
             min-height: 100vh;
             padding: 20px;
             color: #333;
@@ -26,30 +26,30 @@
         
         .header {
             text-align: center;
-            color: white;
+            color: #00e5ff;
             margin-bottom: 30px;
+            padding: 20px 0;
         }
         
         .header h1 {
             font-size: 28px;
-            font-weight: 600;
+            font-weight: 700;
             margin-bottom: 8px;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            color: #00e5ff;
+            letter-spacing: 2px;
         }
         
         .header p {
             font-size: 14px;
-            opacity: 0.9;
-            color: #b8e6f0;
+            color: rgba(255,255,255,0.6);
         }
         
         .card {
-            background: rgba(255,255,255,0.95);
+            background: #ffffff;
             border-radius: 16px;
             padding: 24px;
             margin-bottom: 20px;
-            box-shadow: 0 4px 24px rgba(0,60,80,0.15);
-            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 16px rgba(0,0,0,0.3);
         }
         
         .selector-group {
@@ -58,9 +58,10 @@
         
         .selector-label {
             font-size: 14px;
-            color: #5a7d8a;
+            color: #1b2838;
             margin-bottom: 8px;
             display: block;
+            font-weight: 600;
         }
         
         .date-selector {
@@ -72,18 +73,19 @@
         .date-btn {
             padding: 10px 16px;
             font-size: 14px;
-            color: #1a6b8a;
-            background: white;
-            border: 2px solid #48cae4;
+            color: #1b2838;
+            background: #00e5ff;
+            border: none;
             border-radius: 8px;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.2s;
             white-space: nowrap;
+            font-weight: 600;
         }
         
         .date-btn:active {
             transform: scale(0.95);
-            background: #e8f8fc;
+            opacity: 0.85;
         }
         
         .date-input {
@@ -92,54 +94,53 @@
             font-size: 16px;
             font-weight: 600;
             text-align: center;
-            background: white;
-            border: 2px solid #48cae4;
+            background: #f0fbff;
+            border: 2px solid #1b2838;
             border-radius: 8px;
-            color: #1a5276;
+            color: #1b2838;
             cursor: pointer;
         }
         
         .date-input:focus {
             outline: none;
-            border-color: #00b4d8;
-            box-shadow: 0 0 0 3px rgba(0,180,216,0.15);
+            border-color: #00e5ff;
         }
         
         select {
             width: 100%;
             padding: 12px 16px;
             font-size: 16px;
-            border: 2px solid #d0e8ef;
+            border: 2px solid #e0e8ec;
             border-radius: 8px;
             background: white;
-            color: #1a5276;
+            color: #1b2838;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.2s;
         }
         
         select:focus {
             outline: none;
-            border-color: #48cae4;
-            box-shadow: 0 0 0 3px rgba(72,202,228,0.15);
+            border-color: #00e5ff;
         }
         
         .query-btn {
             width: 100%;
             padding: 14px;
             font-size: 18px;
-            font-weight: 600;
-            color: white;
-            background: linear-gradient(135deg, #1a6b8a 0%, #00b4d8 50%, #2aa5a5 100%);
+            font-weight: 700;
+            color: #1b2838;
+            background: #00e5ff;
             border: none;
             border-radius: 12px;
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s;
             margin-top: 10px;
-            box-shadow: 0 4px 12px rgba(0,180,216,0.3);
+            letter-spacing: 1px;
         }
         
         .query-btn:active {
             transform: scale(0.98);
+            opacity: 0.9;
         }
         
         .results {
@@ -147,18 +148,18 @@
         }
         
         .result-card {
-            background: rgba(255,255,255,0.95);
+            background: #ffffff;
             border-radius: 12px;
             padding: 20px;
             margin-bottom: 12px;
-            box-shadow: 0 2px 12px rgba(0,60,80,0.1);
-            border-left: 4px solid #00b4d8;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+            border-left: 4px solid #00e5ff;
         }
         
         .result-title {
             font-size: 18px;
-            font-weight: 600;
-            color: #1a6b8a;
+            font-weight: 700;
+            color: #1b2838;
             margin-bottom: 12px;
         }
         
@@ -171,10 +172,10 @@
         
         .result-weather {
             font-size: 14px;
-            color: #5a7d8a;
+            color: #607d8b;
             margin-top: 12px;
             padding-top: 12px;
-            border-top: 1px solid #e0f0f5;
+            border-top: 1px solid #e8eef1;
         }
         
         .warning {
@@ -207,35 +208,35 @@
         .no-result {
             text-align: center;
             padding: 40px 20px;
-            color: #7a9aa8;
+            color: #90a4ae;
         }
         
         .loading {
             text-align: center;
             padding: 40px 20px;
-            color: #00b4d8;
+            color: #00e5ff;
         }
         
         .footer {
             text-align: center;
-            color: rgba(255,255,255,0.7);
+            color: rgba(255,255,255,0.4);
             font-size: 12px;
             margin-top: 30px;
         }
         
         /* 潮水曲线图样式 */
         .tide-chart-card {
-            background: rgba(255,255,255,0.95);
+            background: #ffffff;
             border-radius: 12px;
             padding: 20px;
             margin-top: 20px;
-            box-shadow: 0 2px 12px rgba(0,60,80,0.1);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.2);
         }
         
         .tide-chart-title {
             font-size: 18px;
-            font-weight: 600;
-            color: #1a6b8a;
+            font-weight: 700;
+            color: #1b2838;
             margin-bottom: 16px;
         }
         
@@ -503,9 +504,9 @@
             
             ctx.clearRect(0, 0, width, height);
             
-            // 可游玩时间窗口色块
+            // 可游玩窗口色块 — 亮青半透明
             if (data.windows && data.windows.length > 0) {
-                ctx.fillStyle = 'rgba(0,180,216,0.1)';
+                ctx.fillStyle = 'rgba(0,229,255,0.12)';
                 data.windows.forEach(window => {
                     const startHour = parseFloat(window.start_time.split(':')[0]) + parseFloat(window.start_time.split(':')[1]) / 60;
                     const endHour = parseFloat(window.end_time.split(':')[0]) + parseFloat(window.end_time.split(':')[1]) / 60;
@@ -516,7 +517,7 @@
             }
             
             // 网格线
-            ctx.strokeStyle = '#e8f4f8';
+            ctx.strokeStyle = '#eef2f5';
             ctx.lineWidth = 1;
             for (let i = 0; i <= 4; i++) {
                 const y = padding.top + (chartHeight / 4) * i;
@@ -527,7 +528,7 @@
             }
             
             // 纵轴标签
-            ctx.fillStyle = '#5a7d8a';
+            ctx.fillStyle = '#90a4ae';
             ctx.font = '12px sans-serif';
             ctx.textAlign = 'right';
             ctx.textBaseline = 'middle';
@@ -545,13 +546,8 @@
                 ctx.fillText(hour + ':00', x, padding.top + chartHeight + 10);
             }
             
-            // 曲线 — 蓝青渐变
-            const gradient = ctx.createLinearGradient(padding.left, 0, padding.left + chartWidth, 0);
-            gradient.addColorStop(0, '#1a6b8a');
-            gradient.addColorStop(0.5, '#00b4d8');
-            gradient.addColorStop(1, '#2aa5a5');
-            
-            ctx.strokeStyle = gradient;
+            // 曲线 — 纯亮青色
+            ctx.strokeStyle = '#00e5ff';
             ctx.lineWidth = 3;
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
@@ -578,14 +574,11 @@
             }
             ctx.stroke();
             
-            // 渐变填充
+            // 填充 — 青色淡底
             ctx.lineTo(xScale(23), padding.top + chartHeight);
             ctx.lineTo(xScale(0), padding.top + chartHeight);
             ctx.closePath();
-            const fillGradient = ctx.createLinearGradient(0, padding.top, 0, padding.top + chartHeight);
-            fillGradient.addColorStop(0, 'rgba(0,180,216,0.2)');
-            fillGradient.addColorStop(1, 'rgba(42,165,165,0.03)');
-            ctx.fillStyle = fillGradient;
+            ctx.fillStyle = 'rgba(0,229,255,0.08)';
             ctx.fill();
             
             // 高低潮标注
@@ -597,24 +590,22 @@
                     const x = xScale(hour);
                     const y = yScale(h);
                     
-                    // 标记点
-                    ctx.fillStyle = tide.type === 'H' ? '#e74c3c' : '#00b4d8';
+                    // 标记点 — 高潮深蓝，低潮亮青
+                    ctx.fillStyle = tide.type === 'H' ? '#1b2838' : '#00e5ff';
                     ctx.beginPath();
-                    ctx.arc(x, y, 5, 0, Math.PI * 2);
+                    ctx.arc(x, y, 6, 0, Math.PI * 2);
                     ctx.fill();
-                    
-                    // 白色描边
                     ctx.strokeStyle = 'white';
                     ctx.lineWidth = 2;
                     ctx.stroke();
                     
                     // 标签
-                    ctx.fillStyle = '#1a5276';
+                    ctx.fillStyle = '#1b2838';
                     ctx.font = 'bold 11px sans-serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = tide.type === 'H' ? 'bottom' : 'top';
-                    const label = `${tide.type === 'H' ? '高' : '低'}潮 ${time}`;
-                    ctx.fillText(label, x, tide.type === 'H' ? y - 10 : y + 10);
+                    const label = `${tide.type === 'H' ? '▲高' : '▼低'}潮 ${time}`;
+                    ctx.fillText(label, x, tide.type === 'H' ? y - 12 : y + 12);
                 });
             }
             
@@ -625,7 +616,7 @@
                 const currentHour = today.getHours() + today.getMinutes() / 60;
                 const x = xScale(currentHour);
                 
-                ctx.strokeStyle = '#e74c3c';
+                ctx.strokeStyle = '#ff5252';
                 ctx.lineWidth = 2;
                 ctx.setLineDash([5, 5]);
                 ctx.beginPath();
@@ -634,7 +625,7 @@
                 ctx.stroke();
                 ctx.setLineDash([]);
                 
-                ctx.fillStyle = '#e74c3c';
+                ctx.fillStyle = '#ff5252';
                 ctx.font = 'bold 11px sans-serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'bottom';
